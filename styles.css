@@ -1,0 +1,587 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Color Variables */
+:root {
+  --bg-dark: hsl(222, 47%, 11%);
+  --bg-card: hsla(223, 47%, 15%, 0.85);
+  --bg-card-hover: hsla(223, 47%, 18%, 0.95);
+  --border-color: hsla(217, 30%, 25%, 0.5);
+  --border-color-glow: hsla(180, 70%, 50%, 0.4);
+  
+  --text-primary: hsl(210, 40%, 98%);
+  --text-secondary: hsl(215, 20%, 65%);
+  --text-muted: hsl(215, 16%, 45%);
+  
+  --accent-mycology: hsl(180, 80%, 45%);      /* Teal */
+  --accent-mycology-glow: hsla(180, 80%, 45%, 0.15);
+  --accent-virology1: hsl(270, 80%, 60%);     /* Purple */
+  --accent-virology1-glow: hsla(270, 80%, 60%, 0.15);
+  --accent-virology2: hsl(330, 85%, 55%);     /* Magenta */
+  --accent-virology2-glow: hsla(330, 85%, 55%, 0.15);
+  
+  --accent-success: hsl(142, 70%, 45%);      /* Emerald */
+  --accent-warning: hsl(38, 92%, 50%);       /* Amber */
+  --accent-danger: hsl(350, 80%, 55%);       /* Coral */
+  
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 20px -8px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 12px 30px -10px rgba(0, 0, 0, 0.9);
+  
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --font-heading: 'Outfit', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Base Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Gradients/Glows */
+body::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 20%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, hsla(180, 80%, 45%, 0.08) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: 10%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, hsla(270, 80%, 60%, 0.06) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Layout Wrapper */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Header Section */
+header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.brand-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-title h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.2rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 30%, var(--accent-mycology) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-title p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+
+/* Dashboard Stats Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent-mycology);
+}
+
+.stat-card.mycology::after { background: var(--accent-mycology); }
+.stat-card.virology1::after { background: var(--accent-virology1); }
+.stat-card.virology2::after { background: var(--accent-virology2); }
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.stat-subtext {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: hsla(222, 47%, 6%, 0.6);
+  padding: 0.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: hsla(217, 30%, 25%, 0.3);
+}
+
+.tab-btn.active {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* Control Section (Search, Filters) */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.search-box {
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: hsla(222, 47%, 6%, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.search-box input:focus {
+  border-color: var(--accent-mycology);
+  box-shadow: 0 0 8px var(--accent-mycology-glow);
+}
+
+.search-box::before {
+  content: '🔍';
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: hsla(222, 47%, 6%, 0.5);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.filter-btn.active[data-category="All"] { background: var(--text-primary); color: var(--bg-dark); border-color: var(--text-primary); }
+.filter-btn.active[data-category="Medical Mycology"] { background: var(--accent-mycology); color: var(--bg-dark); border-color: var(--accent-mycology); }
+.filter-btn.active[data-category="Virology I"] { background: var(--accent-virology1); color: var(--text-primary); border-color: var(--accent-virology1); }
+.filter-btn.active[data-category="Virology II"] { background: var(--accent-virology2); color: var(--text-primary); border-color: var(--accent-virology2); }
+
+/* Main Q&A Grid */
+.qa-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  transition: var(--transition-normal);
+}
+
+/* Structured Q&A Card */
+.qa-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.qa-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-color-glow);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Card Category Ribbons */
+.qa-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.qa-card[data-category="Medical Mycology"]::before { background: var(--accent-mycology); }
+.qa-card[data-category="Virology I"]::before { background: var(--accent-virology1); }
+.qa-card[data-category="Virology II"]::before { background: var(--accent-virology2); }
+
+/* Card Header Components */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge.mycology { background: var(--accent-mycology-glow); color: var(--accent-mycology); border: 1px solid hsla(180, 80%, 45%, 0.3); }
+.badge.virology1 { background: var(--accent-virology1-glow); color: var(--accent-virology1); border: 1px solid hsla(270, 80%, 60%, 0.3); }
+.badge.virology2 { background: var(--accent-virology2-glow); color: var(--accent-virology2); border: 1px solid hsla(330, 85%, 55%, 0.3); }
+
+.card-number {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.question-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+/* Tags Container */
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.tag {
+  background: hsla(217, 30%, 25%, 0.25);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid hsla(217, 30%, 25%, 0.4);
+}
+
+/* Action Section (Reveal Buttons) */
+.action-section {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 1rem;
+}
+
+.reveal-btn {
+  background: hsla(222, 47%, 6%, 0.6);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reveal-btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-dark);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 10px hsla(0, 0%, 100%, 0.2);
+}
+
+/* Answer Body (Collapsible and Structured) */
+.answer-container {
+  display: none;
+  background: hsla(222, 47%, 6%, 0.4);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 1.2rem;
+  margin-top: 1.2rem;
+  animation: slideDown var(--transition-normal);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.answer-container.open {
+  display: block;
+}
+
+/* Structured Content in Explanations */
+.answer-container p {
+  margin-bottom: 1rem;
+}
+
+.answer-container strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.answer-container ul, .answer-container ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.answer-container li {
+  margin-bottom: 0.5rem;
+}
+
+/* Academic Data Tables Inside Answers */
+.study-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.study-table th {
+  background-color: hsla(222, 47%, 6%, 0.8);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.study-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: hsla(223, 47%, 14%, 0.5);
+  color: var(--text-secondary);
+}
+
+.study-table tr:last-child td {
+  border-bottom: none;
+}
+
+.study-table tr:hover td {
+  background-color: hsla(223, 47%, 18%, 0.5);
+}
+
+/* Empty States */
+.no-results {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.no-results h3 {
+  font-family: var(--font-heading);
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer Section */
+footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Device Responsiveness Rules */
+@media (max-width: 768px) {
+  .brand-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .brand-title h1 {
+    font-size: 1.8rem;
+  }
+  
+  .nav-tabs {
+    margin-top: 1rem;
+  }
+  
+  .controls-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box {
+    width: 100%;
+  }
+  
+  .filter-group {
+    justify-content: flex-start;
+  }
+  
+  .study-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1rem;
+  }
+  
+  .qa-card {
+    padding: 1.2rem;
+  }
+  
+  .question-text {
+    font-size: 1.1rem;
+  }
+  
+  .stat-card {
+    padding: 0.8rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}

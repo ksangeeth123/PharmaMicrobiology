@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMicrobiology Masterclass | Structured Q&A Study Center</title>
+  <meta name="description" content="An interactive, responsive structured question and answer study dashboard for Medical Mycology and Virology, derived from slide deck lecture materials.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Main Semantic Header -->
+    <header>
+      <div class="brand-section">
+        <div class="brand-title">
+          <h1>PMicrobiology Masterclass</h1>
+          <p>Structured Q&A Portal • Interactive Lecture Study Center</p>
+        </div>
+      </div>
+
+      <!-- Dashboard Statistics Row -->
+      <div class="stats-bar">
+        <div class="stat-card mycology" id="statMycology">
+          <div class="stat-label">Mycology Q&As</div>
+          <div class="stat-value">5 <span style="font-size: 1rem; color: var(--text-secondary); font-weight: normal;">topics</span></div>
+          <div class="stat-subtext">Fungal cell wall, sterols, clinical classification</div>
+        </div>
+        <div class="stat-card virology1" id="statVirology1">
+          <div class="stat-label">Virology I Q&As</div>
+          <div class="stat-value">5 <span style="font-size: 1rem; color: var(--text-secondary); font-weight: normal;">topics</span></div>
+          <div class="stat-subtext">Genomes, Baltimore classes, replication cycle</div>
+        </div>
+        <div class="stat-card virology2" id="statVirology2">
+          <div class="stat-label">Virology II Q&As</div>
+          <div class="stat-value">10 <span style="font-size: 1rem; color: var(--text-secondary); font-weight: normal;">topics</span></div>
+          <div class="stat-subtext">Hepatitis A-E, Rabies, Influenza, Prions</div>
+        </div>
+        <div class="stat-card progress" id="statProgress" style="background: hsla(142, 70%, 45%, 0.05); border-color: hsla(142, 70%, 45%, 0.2);">
+          <div class="stat-label" style="color: var(--accent-success);">My Progress</div>
+          <div class="stat-value" id="progressVal">0%</div>
+          <div class="stat-subtext" id="progressSubtext">0 of 20 items completed</div>
+        </div>
+      </div>
+
+      <!-- Study Mode Navigation Tabs -->
+      <div class="nav-tabs" role="tablist">
+        <button class="tab-btn active" id="tabAll" role="tab" aria-selected="true" data-tab="all">
+          📚 Full Index Mode
+        </button>
+        <button class="tab-btn" id="tabFocus" role="tab" aria-selected="false" data-tab="focus">
+          ⚡ Focus Deck Mode
+        </button>
+        <button class="tab-btn" id="tabProgress" role="tab" aria-selected="false" data-tab="tracker">
+          📊 Completion Tracker
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+      <!-- Search and Filter Panel (Only shown in relevant tabs) -->
+      <section id="controlsPanel" class="controls-container">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search by pathogen, diagnosis, chemical agent, or keywords...">
+        </div>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-category="All">All Topics</button>
+          <button class="filter-btn" data-category="Medical Mycology">Mycology</button>
+          <button class="filter-btn" data-category="Virology I">Virology I</button>
+          <button class="filter-btn" data-category="Virology II">Virology II</button>
+        </div>
+      </section>
+
+      <!-- Full Index Mode Container -->
+      <section id="allModeSection" class="mode-section">
+        <div class="qa-grid" id="qaGrid">
+          <!-- Dynamic Q&A Cards injected here by JS -->
+        </div>
+      </section>
+
+      <!-- Focus Deck Mode Container (Hidden by default) -->
+      <section id="focusModeSection" class="mode-section" style="display: none; max-width: 800px; margin: 0 auto;">
+        <div id="focusCardContainer">
+          <!-- Active Single Q&A Card injected here by JS -->
+        </div>
+        <!-- Card controls navigation -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap;">
+          <button class="reveal-btn" id="focusPrevBtn" style="min-width: 100px; justify-content: center;">← Previous</button>
+          <span id="focusCardIndicator" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 500;">Card 1 of 20</span>
+          <button class="reveal-btn" id="focusNextBtn" style="min-width: 100px; justify-content: center;">Next →</button>
+        </div>
+      </section>
+
+      <!-- Completion Tracker Section (Hidden by default) -->
+      <section id="trackerSection" class="mode-section" style="display: none; max-width: 900px; margin: 0 auto;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-md);">
+          <h2 style="font-family: var(--font-heading); margin-bottom: 1rem; color: var(--text-primary);">Study Completion Dashboard</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Mark items as completed as you study the material to test your mastery of these microbiology lectures. Progress is saved locally in your browser.</p>
+          
+          <div id="trackerList" style="display: flex; flex-direction: column; gap: 0.8rem;">
+            <!-- Dynamic checklist generated by JS -->
+          </div>
+          
+          <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+            <button class="reveal-btn" id="resetProgressBtn" style="border-color: var(--accent-danger); color: var(--accent-danger);">Reset All Progress</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer & Slide References -->
+    <footer>
+      <p>© 2026 PMicrobiology Study Masterclass • Dr. Kalani Jayasekara MLS Lectures</p>
+      <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-muted);">
+        References: Medical Microbiology (Greenwood) • Jawetz, Melnick, & Adelberg's Medical Microbiology • Practical Medical Microbiology (MacCey & Macartney) • Prescott's Microbiology
+      </p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
